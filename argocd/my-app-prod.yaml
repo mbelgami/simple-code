@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-app-prod
+  namespace: argocd
+  labels:
+    environment: prod
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: my-app
+  source:
+    repoURL: https://github.com/your-org/my-app.git
+    targetRevision: main
+    path: charts/my-app
+    helm:
+      releaseName: my-app-prod
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: my-app-prod
+  # Promotion is gated by the GitHub "production" environment approval in CI.
+  # Prune is disabled so a bad commit can never delete prod resources (e.g. the DB StatefulSet/PVC).
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - PruneLast=true
+      - ApplyOutOfSyncOnly=true
+    managedNamespaceMetadata:
+      labels:
+        environment: prod
+        pod-security.kubernetes.io/enforce: restricted
+    retry:
+      limit: 3
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m

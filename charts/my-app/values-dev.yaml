@@ -1,0 +1,45 @@
+environment: dev
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/your-org/my-app/frontend
+    tag: latest
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
+
+backend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/your-org/my-app/backend
+    tag: latest
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+  env:
+    LOG_LEVEL: debug
+
+database:
+  auth:
+    password: dev-only-change-me
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+ingress:
+  host: dev.my-app.local
+
+networkPolicy:
+  enabled: false

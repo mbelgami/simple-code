@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: my-app
+  namespace: argocd
+spec:
+  description: my-app dev and prod environments
+  sourceRepos:
+    - https://github.com/your-org/my-app.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: my-app-dev
+    - server: https://kubernetes.default.svc
+      namespace: my-app-prod
+    - server: https://kubernetes.default.svc
+      namespace: monitoring
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
