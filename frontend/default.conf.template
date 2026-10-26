@@ -1,3 +1,4 @@
+# Rendered at container start by the nginx image (envsubst); only ${BACKEND_*} vars are substituted.
 server {
     listen 8080;
     server_name _;
@@ -13,6 +14,14 @@ server {
         access_log off;
         default_type text/plain;
         return 200 "ok\n";
+    }
+
+    # Lets the UI work without an Ingress (e.g. kubectl port-forward). Where an Ingress exists, it routes /api first.
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 
     location / {
