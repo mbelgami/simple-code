@@ -1,6 +1,0 @@
-apiVersion: v2
-name: my-app
-description: 3-tier application (frontend, backend, PostgreSQL) for dev and prod
-type: application
-version: 0.1.0
-appVersion: "0.1.0"

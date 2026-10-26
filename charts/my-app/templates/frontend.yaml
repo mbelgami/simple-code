@@ -1,5 +1,0 @@
-{{- $env := list -}}
-{{- range $k, $v := .Values.frontend.env }}
-{{- $env = append $env (dict "name" $k "value" (toString $v)) }}
-{{- end }}
-{{ include "my-app.component" (dict "root" . "component" "frontend" "cfg" .Values.frontend "env" $env) }}
