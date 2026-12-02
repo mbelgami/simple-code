@@ -54,10 +54,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Cache-bust date
+        run: echo "CACHE_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
+
       - name: Build
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.service }}
+          build-args: CACHE_DATE=${{ env.CACHE_DATE }}
           load: true
           tags: ${{ env.IMAGE }}:${{ github.sha }}
           cache-from: type=gha,scope=${{ matrix.service }}
